@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadeado de Letras</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #222;
+    font-family: Arial, sans-serif;
+  }
+
+  .cadeado-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cadeado {
+    position: relative;
+    display: flex;
+    gap: 15px;
+    background: #555;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+  }
+
+  /* Arco do cadeado */
+  .arco {
+    position: absolute;
+    top: -40px;
+    width: 80%;
+    height: 60px;
+    border: 8px solid #777;
+    border-bottom: none;
+    border-radius: 50% 50% 0 0;
+    left: 10%;
+    background: none;
+  }
+
+  .letra-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  button {
+    background: #888;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 6px;
+    margin: 2px 0;
+    transition: background 0.2s;
+  }
+
+  button:hover {
+    background: #aaa;
+  }
+
+  .letra {
+    font-size: 40px;
+    color: #fff;
+    width: 50px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px 0;
+    border-radius: 8px;
+    background: #333;
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,0.5);
+    user-select: none;
+  }
+
+  #destrancar {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 20px;
+    background: #4CAF50;
+    border-radius: 8px;
+  }
+
+  #destrancar:hover {
+    background: #45a049;
+  }
+
+  #status {
+    margin-top: 15px;
+    font-size: 22px;
+    color: lime;
+  }
+
+  #status.incorreto {
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<div class="cadeado-container">
+  <div class="cadeado">
+    <div class="arco"></div>
+
+    <div class="letra-container">
+      <button onclick="mudarLetra(0, -1)">▲</button>
+      <div class="letra" id="letra0">A</div>
+      <button onclick="mudarLetra(0, 1)">▼</button>
+    </div>
+    <div class="letra-container">
+      <button onclick="mudarLetra(1, -1)">▲</button>
+      <div class="letra" id="letra1">A</div>
+      <button onclick="mudarLetra(1, 1)">▼</button>
+    </div>
+    <div class="letra-container">
+      <button onclick="mudarLetra(2, -1)">▲</button>
+      <div class="letra" id="letra2">A</div>
+      <button onclick="mudarLetra(2, 1)">▼</button>
+    </div>
+    <div class="letra-container">
+      <button onclick="mudarLetra(3, -1)">▲</button>
+      <div class="letra" id="letra3">A</div>
+      <button onclick="mudarLetra(3, 1)">▼</button>
+    </div>
+    <div class="letra-container">
+      <button onclick="mudarLetra(4, -1)">▲</button>
+      <div class="letra" id="letra4">A</div>
+      <button onclick="mudarLetra(4, 1)">▼</button>
+    </div>
+  </div>
+
+  <button id="destrancar" onclick="destrancar()">Destrancar</button>
+  <div id="status"></div>
+</div>
+
+<script>
+  const codigo = "LAGUM";
+  const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('');
+  const letras = [0,0,0,0,0]; // índices das letras
+
+  function mudarLetra(pos, delta) {
+    letras[pos] = (letras[pos] + delta + 26) % 26;
+    document.getElementById(`letra${pos}`).innerText = alfabeto[letras[pos]];
+  }
+
+  function destrancar() {
+    const tentativa = letras.map(i => alfabeto[i]).join('');
+    const status = document.getElementById('status');
+    if (tentativa === codigo) {
+      status.textContent = "✅ Senha correta! Cadeado destrancado.";
+      status.classList.remove('incorreto');
+    } else {
+      status.textContent = "❌ Senha incorreta!";
+      status.classList.add('incorreto');
+    }
+  }
+</script>
+
+</body>
+</html>
